@@ -1,0 +1,55 @@
+See also [valgrind-3.11.0/README.android](http://valgrind.org/docs/manual/dist.readme-android.html)
+
+Install first the usual [TracerGrind](https://github.com/SideChannelMarvels/Tracer/tree/master/TracerGrind) dependencies.
+
+Then:
+
+```bash
+wget 'http://valgrind.org/downloads/valgrind-3.11.0.tar.bz2'
+tar xf valgrind-3.11.0.tar.bz2
+cp -r tracergrind valgrind-3.11.0/
+patch -p0 < valgrind-3.11.0.diff
+cd valgrind-3.11.0/
+./autogen.sh
+
+export NDKROOT=/path/to/your/android-ndk-r??
+export AR=$NDKROOT/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-ar
+export LD=$NDKROOT/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-ld
+export CC=$NDKROOT/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-gcc
+
+CPPFLAGS="--sysroot=$NDKROOT/platforms/android-3/arch-arm" \
+   CFLAGS="--sysroot=$NDKROOT/platforms/android-3/arch-arm" \
+   ./configure --prefix=/data/local/Inst \
+   --host=armv7-unknown-linux --target=armv7-unknown-linux \
+   --with-tmpdir=/sdcard
+make
+mkdir ../build
+make install DESTDIR=$(pwd)/../build
+```
+
+This creates a ../build/data/local/Inst
+
+If you use [Adb Insecure](https://play.google.com/store/apps/details?id=eu.chainfire.adbd),
+installation in /data/local/Inst/ is as easy as
+
+```bash
+adb push ../build /
+```
+Usage:
+
+```bash
+/data/local/Inst/bin/valgrind --kernel-variant=android-gpu-adreno3xx \
+                              --trace-children=yes \
+                              --tool=tracergrind \
+                              --filter=0x100000-0x200000 \
+                              --vex-iropt-register-updates=allregs-at-mem-access \
+                              --output=/sdcard/foo.trace mybin
+```
+
+Then as usual
+
+```bash
+adb pull /sdcard/foo.trace .
+sqlitetrace foo.trace foo.sqlite
+tracegraph&
+```
