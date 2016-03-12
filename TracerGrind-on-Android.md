@@ -62,7 +62,7 @@ tracegraph&
 
 Tested configurations:
 ----------------------
-* Android 4.4
+* ARM, NDK r10e, Android 4.4
 
 TODO:
 -----
