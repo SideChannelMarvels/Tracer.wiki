@@ -52,7 +52,7 @@ Usage on the target:
                               --output=/sdcard/foo.trace mybin
 ```
 
-Then as usual
+Then as usual, on the host:
 
 ```bash
 adb pull /sdcard/foo.trace .
