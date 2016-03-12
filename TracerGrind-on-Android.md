@@ -1,6 +1,7 @@
 See also [valgrind-3.11.0/README.android](http://valgrind.org/docs/manual/dist.readme-android.html)
 
-To cross-compile TracerGrind for ARM, install first the usual [TracerGrind dependencies](https://github.com/SideChannelMarvels/Tracer/tree/master/TracerGrind) on the host.
+To cross-compile TracerGrind for Android/ARM32:  
+Install first the usual [TracerGrind dependencies](https://github.com/SideChannelMarvels/Tracer/tree/master/TracerGrind) on the host.
 
 Then:
 
@@ -53,3 +54,11 @@ adb pull /sdcard/foo.trace .
 sqlitetrace foo.trace foo.sqlite
 tracegraph&
 ```
+
+Tested configurations:
+----------------------
+* Android 4.4
+
+TODO:
+-----
+Tracing Android applications
