@@ -1,3 +1,5 @@
+Compilation:
+------------
 See also [valgrind-3.11.0/README.android](http://valgrind.org/docs/manual/dist.readme-android.html)
 
 To cross-compile TracerGrind for Android/ARM32:  
@@ -30,13 +32,16 @@ make install DESTDIR=$(pwd)/../build
 
 This creates a ../build/data/local/Inst
 
+Installation:
+-------------
 If you use [Adb Insecure](https://play.google.com/store/apps/details?id=eu.chainfire.adbd),
 installation in /data/local/Inst/ is as easy as
 
 ```bash
 adb push ../build /
 ```
-Usage:
+Usage on the target:
+--------------------
 
 ```bash
 /data/local/Inst/bin/valgrind --kernel-variant=android-gpu-adreno3xx \
