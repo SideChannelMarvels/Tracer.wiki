@@ -1,6 +1,6 @@
 See also [valgrind-3.11.0/README.android](http://valgrind.org/docs/manual/dist.readme-android.html)
 
-Install first the usual [TracerGrind](https://github.com/SideChannelMarvels/Tracer/tree/master/TracerGrind) dependencies.
+To cross-compile TracerGrind for ARM, install first the usual [TracerGrind dependencies](https://github.com/SideChannelMarvels/Tracer/tree/master/TracerGrind) on the host.
 
 Then:
 
