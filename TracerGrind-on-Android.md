@@ -81,6 +81,7 @@ Tested configurations:
 ----------------------
 * ARM, NDK r10e, Android 4.4
 * AArch64, NDK r10e, Android 5.1.1
+* ARM, Nexus 6, NDK r11b, Android 6
 
 
 Tracing Android applications:
