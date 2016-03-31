@@ -82,6 +82,49 @@ Tested configurations:
 * ARM, NDK r10e, Android 4.4
 * AArch64, NDK r10e, Android 5.1.1
 
+
+Tracing Android applications:
+-----------------------------
+This was tested on Nexus 6 with rooted Android 6 Stock ROM.
+This is heavily based on [this Stackoverflow answer](http://stackoverflow.com/questions/13531496/cant-run-a-java-android-program-with-valgrind/19235439#19235439).
+
+First, it is required to know the package name of the application. A list of all packages installed gives
+
+```
+pm list packages
+```
+
+It is important that the package name is <=26 characters long because "wrap.$PACKAGENAME" mustn't be longer than 31 characters (this is a limitation of the Android system, not of Valgrind or any other of our tools).
+
+Next, put the following start script to `/data/local/start_valgrind.sh`:
+
+```bash
+#!/system/bin/sh
+
+PACKAGE="foo.bar.baz"
+
+# TracerGrind
+VGPARAMS='--kernel-variant=android-gpu-adreno3xx --trace-children=yes --tool=tracergrind --filter=foo.so --vex-iropt-register-updates=allregs-at-mem-access --output=/sdcard/foo.trace'
+
+export TMPDIR=/data/data/$PACKAGE
+
+exec /data/local/Inst/bin/valgrind $VGPARAMS $*
+```
+
+Make sure the package name is correct. You may remove or modify the filter parameter to your needs.
+Also, make sure that the script is accessible and executable. 
+
+After that, tell Android to start the application with your custom valgrind script:
+
+```bash
+PACKAGE="foo.bar.baz"
+setprop wrap.$PACKAGE "logwrapper /data/local/start_valgrind.sh"
+```
+
+After that, starting the app on the phone or via `am` should result in Valgrind output in logcat. The trace can be found in `/sdcard/foo.trace` and from there everything works as usual.
+
+If this doesn't work, try if disabling SELinux via `setenforce 0` helps, it took me a few hours to figure that out. Without SELinux disabled, the device did something like a soft reboot every time starting the app. Otherwise, file a bugreport.
+
 TODO:
 -----
-Tracing Android applications
+Investigate unhandled instruction errors from [issue #6](https://github.com/SideChannelMarvels/Tracer/issues/6)
