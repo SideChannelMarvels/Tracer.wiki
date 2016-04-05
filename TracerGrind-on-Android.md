@@ -128,8 +128,8 @@ Troubleshooting:
 ----------------
 - If somethings crashing and your device is soft rebooting, try disabling SELinux via `setenforce 0`
 - Sometimes the first start of the app after setting the logwrapper does not happen through the logwrapper. Simply stop the app and try starting the app again.
-- If valgrind has problems with writing to `/sdcard/`, make sure the application requires the permission `android.permission.WRITE_EXTERNAL_STORAGE`. On Android >=6, make sure the permission is also granted. If you're not sure, go to Settings -> Apps -> <your_app> -> Permissions and enable it from there.
-- Valgrind reports a lot of unhandled instructions and the collected trace contains invalid messages of type <some_number> when converting it with texttrace/sqlittetrace: Currently there's no solution for this, see [issue #6](https://github.com/SideChannelMarvels/Tracer/issues/6)
+- If valgrind has problems with writing to `/sdcard/`, make sure the application requires the permission `android.permission.WRITE_EXTERNAL_STORAGE`. On Android >=6, make sure the permission is also granted. If you're not sure, go to Settings -> Apps -> your_app -> Permissions and enable it from there.
+- Valgrind reports a lot of unhandled instructions and the collected trace contains invalid messages of type some_number when converting it with texttrace/sqlittetrace: Currently there's no solution for this, see [issue #6](https://github.com/SideChannelMarvels/Tracer/issues/6)
 - Nothing's happening after starting the app: If you can't see anything from `start_valgrind.sh` in your logcat, it's very likely that your package name is either wrong in `start_valgrind.sh` and/or your logwrapper. If there is output from `start_valgrind.sh`, look for error messages and file a new issue.
 
 TODO:
