@@ -124,8 +124,15 @@ setprop wrap.$PACKAGE "logwrapper /data/local/start_valgrind.sh"
 
 After that, starting the app on the phone or via `am` should result in Valgrind output in logcat. The trace can be found in `/sdcard/foo.trace` and from there everything works as usual.
 
-If this doesn't work, try if disabling SELinux via `setenforce 0` helps, it took me a few hours to figure that out. Without SELinux disabled, the device did something like a soft reboot every time starting the app. Otherwise, file a bugreport.
+Troubleshooting:
+----------------
+- If somethings crashing and your device is soft rebooting, try disabling SELinux via `setenforce 0`
+- Sometimes the first start of the app after setting the logwrapper does not happen through the logwrapper. Simply stop the app and try starting the app again.
+- If valgrind has problems with writing to `/sdcard/`, make sure the application requires the permission `android.permission.WRITE_EXTERNAL_STORAGE`. On Android >=6, make sure the permission is also granted. If you're not sure, go to Settings -> Apps -> <your_app> -> Permissions and enable it from there.
+- Valgrind reports a lot of unhandled instructions and the collected trace contains invalid messages of type <some_number> when converting it with texttrace/sqlittetrace: Currently there's no solution for this, see [issue #6](https://github.com/SideChannelMarvels/Tracer/issues/6)
+- Nothing's happening after starting the app: If you can't see anything from `start_valgrind.sh` in your logcat, it's very likely that your package name is either wrong in `start_valgrind.sh` and/or your logwrapper. If there is output from `start_valgrind.sh`, look for error messages and file a new issue.
 
 TODO:
 -----
 Investigate unhandled instruction errors from [issue #6](https://github.com/SideChannelMarvels/Tracer/issues/6)
+
